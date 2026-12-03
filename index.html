@@ -314,7 +314,7 @@ let TH=THEMES[S.theme]||THEMES[7];
 
 /* ================= AUDIO ================= */
 const AU={ctx:null,music:null,sfx:null,noise:null,buf:{},track:null};
-const FILES={crowd:'crowd.mp3',arcade:'arcade.mp3',gameshow:'gameshow.mp3',applause:'applause.mp3',haha:'haha.mp3',roar:'roar.mp3',splash:'splash.mp3',aww:'aww.mp3',toobad:'toobad.mp3',scream:'scream.mp3',coin:'coin.mp3'};
+const FILES={crowd:'crowd.mp3',goal:'goal_crowd.mp3',arcade:'arcade.mp3',gameshow:'gameshow.mp3',applause:'applause.mp3',haha:'haha.mp3',roar:'roar.mp3',splash:'splash.mp3',aww:'aww.mp3',toobad:'toobad.mp3',scream:'scream.mp3',coin:'coin.mp3'};
 function ac(){
  if(!AU.ctx){try{const c=new (window.AudioContext||window.webkitAudioContext)();AU.ctx=c;
   AU.music=c.createGain();AU.music.gain.value=S.music?1:0;AU.music.connect(c.destination);
@@ -369,6 +369,7 @@ function startMusic(kind){stopMusic();const c=ac();if(!c)return;const g=c.create
  const tr={g,src:[],seq:null,crowd:null};AU.track=tr;const xmas=TH.id==='christmas';
  const mp3=k=>loadBuf(k).then(b=>{if(AU.track!==tr||!b)return;const s=c.createBufferSource(),v=c.createGain();s.buffer=b;s.loop=true;v.gain.value=.1;s.connect(v).connect(g);s.start();tr.src.push(s);if(k==='crowd')tr.crowd=v});
  if(kind==='crowd'){mp3('crowd');if(xmas)tr.seq=songJingle(g,'bells')}
+ else if(kind==='goal'){mp3('goal');if(xmas)tr.seq=songJingle(g,'bells')}
  else if(kind==='arcade'){if(xmas)tr.seq=songJingle(g,'chip');else mp3('arcade')}
  else if(kind==='gameshow'){if(xmas)tr.seq=songWish(g);else mp3('gameshow')}
  else tr.seq=xmas?songCarol(g):songEpic(g)}
@@ -417,7 +418,7 @@ const sfx={
  applause(){const o=so();if(!o)return;playBuf('applause',o,.8)}
 };
 const SFX={penalty:['cheer','toobad'],claw:['coin','toobad'],show:['applause','aww'],tug:['haha','haha'],duck:['cheer','angry'],orchard:['haha','roar']};
-const MUSIC={penalty:'crowd',duck:'crowd',claw:'arcade',show:'gameshow',tug:'cinematic',orchard:'cinematic'};
+const MUSIC={penalty:'goal',duck:'crowd',claw:'arcade',show:'gameshow',tug:'cinematic',orchard:'cinematic'};
 const good=()=>{sfx.ting();sfx[SFX[gameDef.key][0]]()}, wrong=()=>{sfx.bad();sfx[SFX[gameDef.key][1]]()};
 
 /* ================= PIXEL DRAWING ================= */
