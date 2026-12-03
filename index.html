@@ -418,7 +418,7 @@ const sfx={
  applause(){const o=so();if(!o)return;playBuf('applause',o,.8)}
 };
 const SFX={penalty:['cheer','toobad'],claw:['coin','toobad'],show:['applause','aww'],tug:['haha','haha'],duck:['cheer','angry'],orchard:['haha','roar']};
-const MUSIC={penalty:'goal',duck:'crowd',claw:'arcade',show:'gameshow',tug:'cinematic',orchard:'cinematic'};
+const MUSIC={penalty:'goal',duck:'goal',claw:'arcade',show:'gameshow',tug:'cinematic',orchard:'cinematic'};
 const good=()=>{sfx.ting();sfx[SFX[gameDef.key][0]]()}, wrong=()=>{sfx.bad();sfx[SFX[gameDef.key][1]]()};
 
 /* ================= PIXEL DRAWING ================= */
