@@ -314,7 +314,7 @@ let TH=THEMES[S.theme]||THEMES[7];
 
 /* ================= AUDIO ================= */
 const AU={ctx:null,music:null,sfx:null,noise:null,buf:{},track:null};
-const FILES={crowd:'crowd.mp3',goal:'goal_crowd.mp3',arcade:'arcade.mp3',gameshow:'gameshow.mp3',applause:'applause.mp3',haha:'haha.mp3',roar:'roar.mp3',splash:'splash.mp3',aww:'aww.mp3',toobad:'toobad.mp3',scream:'scream.mp3',coin:'coin.mp3'};
+const FILES={crowd:'crowd.mp3',goal:'goal_crowd.mp3',goalfx:'goal_sfx.mp3',arcade:'arcade.mp3',gameshow:'gameshow.mp3',applause:'applause.mp3',haha:'haha.mp3',roar:'roar.mp3',splash:'splash.mp3',aww:'aww.mp3',toobad:'toobad.mp3',scream:'scream.mp3',coin:'coin.mp3'};
 function ac(){
  if(!AU.ctx){try{const c=new (window.AudioContext||window.webkitAudioContext)();AU.ctx=c;
   AU.music=c.createGain();AU.music.gain.value=S.music?1:0;AU.music.connect(c.destination);
@@ -415,9 +415,10 @@ const sfx={
   g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.7,t+.15);g.gain.linearRampToValueAtTime(0,t+1.5);s.connect(f).connect(g).connect(o);s.start(t);s.stop(t+1.6);
   const v=c.createOscillator(),vg=c.createGain(),lf=c.createOscillator(),lg=c.createGain(),vf=filt(o,t,'lowpass',700);v.type='sawtooth';v.frequency.value=95;lf.frequency.value=18;lg.gain.value=14;lf.connect(lg).connect(v.frequency);
   vg.gain.setValueAtTime(0,t);vg.gain.linearRampToValueAtTime(.35,t+.15);vg.gain.linearRampToValueAtTime(0,t+1.4);v.connect(vg).connect(vf);v.start(t);lf.start(t);v.stop(t+1.5);lf.stop(t+1.5)},
- applause(){const o=so();if(!o)return;playBuf('applause',o,.8)}
+ applause(){const o=so();if(!o)return;playBuf('applause',o,.8)},
+ goal(){const o=so();if(!o)return;if(AU.goalS){try{AU.goalS.stop()}catch(e){}AU.goalS=null}playBuf('goalfx',o,.8).then(s=>{AU.goalS=s})}
 };
-const SFX={penalty:['cheer','toobad'],claw:['coin','toobad'],show:['applause','aww'],tug:['haha','haha'],duck:['cheer','angry'],orchard:['haha','roar']};
+const SFX={penalty:['goal','toobad'],claw:['coin','toobad'],show:['applause','aww'],tug:['haha','haha'],duck:['goal','angry'],orchard:['haha','roar']};
 const MUSIC={penalty:'goal',duck:'goal',claw:'arcade',show:'gameshow',tug:'cinematic',orchard:'cinematic'};
 const good=()=>{sfx.ting();sfx[SFX[gameDef.key][0]]()}, wrong=()=>{sfx.bad();sfx[SFX[gameDef.key][1]]()};
 
