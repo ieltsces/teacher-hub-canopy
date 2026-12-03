@@ -200,7 +200,7 @@ input[type=range]{width:100%;accent-color:var(--yellow)}
 .tour-tip p{margin:0;font-size:21px;line-height:1.15}
 .tour-tip .acts{justify-content:space-between;margin-top:4px}
 .hero .btn-help{align-self:center;margin-left:auto}
-.avail{font-size:17px;color:var(--teal)}
+.avail{font-size:17px;color:var(--teal)}.avail:empty{display:none}
 .card.off{opacity:.5;filter:grayscale(.7)}
 .card.off .avail{color:var(--coral)}
 #tUnits.need{outline:4px solid var(--coral);outline-offset:6px;animation:needShake .4s steps(4)}
@@ -1023,8 +1023,7 @@ function availCount(k){return S.units.size?DATA[k].filter(q=>poolUnits(k).set.ha
 function updAvail(){const us=[...S.units].sort((a,b)=>a-b).map(u=>'U'+u).join(', ');
  document.querySelectorAll('.card').forEach(b=>{const g=GAMES.find(x=>x.key===b.dataset.k),n=availCount(g.kind),el=b.querySelector('.avail');
   b.classList.toggle('off',S.units.size>0&&n===0);
-  const pu=poolUnits(g.kind),plus=pu.add.length?` + ${pu.add.map(u=>'U'+u).join(', ')} (same theme)`:'';
-  el.textContent=!S.units.size?'▲ Tick a unit to play':n?`${n} ${KIND[g.kind][0].toLowerCase()} from ${us}${plus}`:`No ${KIND[g.kind][0].toLowerCase()} in ${us}`})}
+  el.textContent=!S.units.size?'▲ Tick a unit to play':n?'':`No ${KIND[g.kind][0].toLowerCase()} in ${us}`})}
 let toastT=null;function toast(m){let t=$('#toast');if(!t){t=document.createElement('div');t.id='toast';t.className='toast';t.setAttribute('role','status');document.body.append(t)}t.textContent=m;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,2600)}
 function renderPreviews(){withTheme(TH,()=>{document.querySelectorAll('.card').forEach(card=>{const g=GAMES.find(x=>x.key===card.dataset.k);ctx=card.querySelector('canvas').getContext('2d');ctx.setTransform(2,0,0,2,0,0);ctx.imageSmoothingEnabled=false;
   try{const inst=g.make(g.pv);drawSky();inst.draw();drawTopDeco();drawParts(false)}catch(e){}})});ctx=mainCtx}
